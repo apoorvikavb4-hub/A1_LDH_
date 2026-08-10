@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Lead Details</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial;background:#f5f5f5;margin:20px}
+.container{background:#fff;padding:20px;border-radius:8px;box-shadow:0 0 8px #ccc;max-width:1200px;margin:auto}
+h2{text-align:center;color:#1565c0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+label{font-size:13px;font-weight:bold;color:#444}input,select{width:100%;padding:9px;margin-top:4px;border:1px solid #ccc;border-radius:5px}
+button{padding:10px 15px;border:0;border-radius:5px;color:#fff;cursor:pointer;margin-top:15px}.back{background:#607d8b}.save{background:#28a745}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Lead Details</h2>
+<div class="grid">
+<div><label>Lead ID</label><input id="wsssss"></div>
+<div><label>Created Time</label><input id="created_time"></div>
+<div><label>Ad ID</label><input id="ad_id"></div>
+<div><label>Ad Name</label><input id="ad_name"></div>
+<div><label>AdSet ID</label><input id="adset_id"></div>
+<div><label>AdSet Name</label><input id="adset_name"></div>
+<div><label>Campaign ID</label><input id="campaign_id"></div>
+<div><label>Campaign Name</label><input id="campaign_name"></div>
+<div><label>Form ID</label><input id="form_id"></div>
+<div><label>Form Name</label><input id="form_name"></div>
+<div><label>Is Organic</label><input id="is_organic"></div>
+<div><label>Platform</label><input id="platform"></div>
+</div>
+<button class="back" onclick="location.href='Facebook_Lead_Management.html'">Back</button>
+<button class="save" onclick="save()">Save Changes</button>
+</div>
+<script>
+const keys=["wsssss","created_time","ad_id","ad_name","adset_id","adset_name","campaign_id","campaign_name","form_id","form_name","is_organic","platform"];
+let leads=JSON.parse(localStorage.getItem("facebookLeads")||"[]");
+let i=Number(localStorage.getItem("selectedLeadIndex"));
+let lead=leads[i]||{};
+keys.forEach(k=>document.getElementById(k).value=lead[k]||"");
+function save(){
+ keys.forEach(k=>lead[k]=document.getElementById(k).value);
+ leads[i]=lead;
+ localStorage.setItem("facebookLeads",JSON.stringify(leads));
+ alert("Lead details saved.");
+ location.href="Facebook_Lead_Management.html";
+}
+</script>
+</body>
+</html>
